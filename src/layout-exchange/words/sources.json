@@ -1,0 +1,7 @@
+{
+  "zh.txt": [
+    "https://raw.githubusercontent.com/konsheng/Sensitive-lexicon/68a595fb24d31bd9f882c081b4252443a69ac57b/Vocabulary/%E8%89%B2%E6%83%85%E7%B1%BB%E5%9E%8B.txt",
+    "https://raw.githubusercontent.com/konsheng/Sensitive-lexicon/68a595fb24d31bd9f882c081b4252443a69ac57b/Vocabulary/%E8%89%B2%E6%83%85%E8%AF%8D%E5%BA%93.txt"
+  ],
+  "en.txt": "https://raw.githubusercontent.com/dsojevic/profanity-list/c27924319aa9bd6f917e3782b4f4b6604a50b652/en.json"
+}

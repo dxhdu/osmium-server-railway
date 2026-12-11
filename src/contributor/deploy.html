@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中继节点部署指南 - Osmium贡献平台</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/deploy.css">
+  <script src="/deploy.js" defer></script>
+</head>
+<body>
+  <header class="deploy-header">
+    <a href="/">返回Osmium贡献平台</a>
+  </header>
+
+  <main class="deploy-main">
+    <div class="deploy-intro">
+      <h1>Osmium社区中继节点部署指南</h1>
+      <nav class="deploy-toc" aria-label="目录导航">
+        <a href="#prereq">前置条件</a>
+        <a href="#step-node">1、创建节点与配置</a>
+        <a href="#step-tls">2、准备TLS证书</a>
+        <a href="#step-run">3、启动与开机自启</a>
+        <a href="#step-verify">4、验证与排查</a>
+      </nav>
+    </div>
+
+    <section id="prereq">
+      <h2>前置条件与网络要求</h2>
+      <ul class="guide-list">
+        <li>准备可直达的<strong>公网IPv4</strong>。使用域名时，设置为仅DNS解析，域名须解析到节点唯一的公网IPv4，移除该域名的AAAA记录。</li>
+        <li>公网IPv4会变化时，在DNS服务商设置自动更新，并采用该服务商支持的较短TTL。</li>
+        <li>在防火墙和安全组中放行<strong>用户TCP端口</strong>（如<code>49383</code>）。<strong class="danger">管理端口严禁对公网开放</strong>。</li>
+        <li>允许节点访问主服务端（HTTPS/WSS）和测速地址。</li>
+        <li>在Linux或Windows上安装<strong>Node.js 24及以上版本</strong>，或使用<strong>Linux Docker</strong>容器运行。</li>
+      </ul>
+    </section>
+
+    <section id="step-node">
+      <h2>1、创建节点并准备配置目录</h2>
+      <ol class="guide-list">
+        <li>登录<a href="/">Osmium贡献平台</a>，进入<strong>我的节点</strong>。</li>
+        <li>点击<strong>创建节点</strong>，填写节点名称、公网IPv4或域名、管理端口、用户端口、最高上行带宽和最高下行带宽。使用动态DNS域名时勾选<strong>DDNS节点</strong>。</li>
+        <li>创建成功后立即点击<strong>复制节点配置</strong>，妥善保存。</li>
+        <li>点击<strong>下载部署包</strong>，将<code>osmium-community-relay.tar.gz</code>解压到部署目录。</li>
+        <li>在部署目录下创建<code>data</code>目录，将复制的配置保存为<code>data/node.json</code>。</li>
+        <li>运行已有节点时保留当前配置文件，更新部署包即可领取新的主服务端接入地址。</li>
+      </ol>
+      <div class="code-block">
+        <div class="code-head"><span>解压并初始化目录权限（Linux）</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>mkdir -p /opt/osmium-relay && tar -xzf osmium-community-relay.tar.gz -C /opt/osmium-relay
+cd /opt/osmium-relay
+mkdir -p data certs
+chmod 700 data</code></pre>
+      </div>
+      <p class="danger">请限制<code>data/</code>目录和<code>certs/privkey.pem</code>的访问权限，切勿公开上传或共享。</p>
+    </section>
+
+    <section id="step-tls">
+      <h2>2、准备TLS证书</h2>
+      <ul class="guide-list">
+        <li>使用受信任的CA签发证书。<strong class="danger">证书的SAN须匹配登记的域名或公网IPv4。</strong></li>
+        <li>将完整证书链保存到<code>certs/fullchain.pem</code>，将对应私钥保存到<code>certs/privkey.pem</code>。</li>
+        <li>证书续签后替换对应文件。</li>
+      </ul>
+    </section>
+
+    <section id="step-run">
+      <h2>3、启动中继服务</h2>
+
+      <h3>方式A（Node.js）</h3>
+      <p>将<code>relay.env.example</code>复制为<code>.env</code>，按下方示例配置，然后在部署目录中安装依赖。</p>
+      <div class="code-block">
+        <div class="code-head"><span>.env配置示例（宿主机）</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>RELAY_MAIN_ORIGIN=https://api.osmiumremote.org
+RELAY_CONFIG_FILE=./data/node.json
+RELAY_DATA_DIR=./data
+RELAY_TLS_CERT=./certs/fullchain.pem
+RELAY_TLS_KEY=./certs/privkey.pem</code></pre>
+      </div>
+      <div class="code-block">
+          <div class="code-head"><span>安装生产依赖</span><button class="copy-btn" type="button">复制</button></div>
+          <pre><code>npm ci --omit=dev --ignore-scripts</code></pre>
+      </div>
+      <p>前台试运行可执行<code>npm start</code>。注册开机自启前，先停止正在前台运行的同一节点。</p>
+      <p>Linux在部署目录执行下方命令。服务账户需要能读取配置与证书，并能写入<code>data</code>目录。脚本会注册并启动<code>osmium-relay.service</code>。</p>
+      <div class="code-block">
+        <div class="code-head"><span>注册Linux服务</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>sudo sh ./install-service.sh
+systemctl status osmium-relay.service</code></pre>
+      </div>
+      <p>Windows用管理员权限打开PowerShell，在部署目录执行下方命令。脚本会在当前账户下注册并启动开机任务。</p>
+      <div class="code-block">
+        <div class="code-head"><span>注册Windows任务</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>.\Install-Service.ps1
+Get-ScheduledTask -TaskName 'Osmium Community Relay'</code></pre>
+      </div>
+      <p>两种方式均会在进程异常退出后重启。进程退出原因保存在<code>data/relay-exit.log</code>，Linux也可用<code>journalctl -u osmium-relay.service</code>查看运行日志。</p>
+
+      <h3>方式B（Linux Docker）</h3>
+      <p>将下方配置保存为部署目录下的<code>.env</code>。确保容器内的<code>node</code>用户（<strong>UID 1000</strong>）可读写<code>data</code>目录，并可读取<code>certs</code>目录中的证书和私钥。</p>
+      <div class="code-block">
+        <div class="code-head"><span>.env配置示例（Docker容器）</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>RELAY_MAIN_ORIGIN=https://api.osmiumremote.org
+RELAY_CONFIG_FILE=/app/data/node.json
+RELAY_DATA_DIR=/app/data
+RELAY_TLS_CERT=/app/certs/fullchain.pem
+RELAY_TLS_KEY=/app/certs/privkey.pem</code></pre>
+      </div>
+      <p>在部署目录中执行以下命令。将两处<code>49383</code>改为登记的<strong>用户端口</strong>，并将挂载源改为宿主机上的绝对路径。</p>
+      <div class="code-block">
+        <div class="code-head"><span>构建镜像并后台启动容器</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>chown -R 1000:1000 /opt/osmium-relay/data
+chmod 700 /opt/osmium-relay/data
+
+docker build -t osmium-community-relay:local .
+docker run -d \
+  --name osmium-relay \
+  --restart unless-stopped \
+  --env-file .env \
+  -p 49383:49383 \
+  --mount "type=bind,source=/opt/osmium-relay/data,target=/app/data" \
+  --mount "type=bind,source=/opt/osmium-relay/certs,target=/app/certs,readonly" \
+  osmium-community-relay:local</code></pre>
+      </div>
+    </section>
+
+    <section id="step-verify">
+      <h2>4、验证与排查</h2>
+      <p>将命令中的管理端口替换为登记的端口，在节点本机执行。使用Docker时，在容器内执行，或用<code>docker logs osmium-relay</code>查看日志。</p>
+      <div class="code-block">
+        <div class="code-head"><span>本机健康检查</span><button class="copy-btn" type="button">复制</button></div>
+        <pre><code>curl -i http://127.0.0.1:&lt;管理端口&gt;/health</code></pre>
+      </div>
+      <p>确认健康检查返回<code>HTTP/1.1 204 No Content</code>，并在贡献平台的<strong>我的节点</strong>中确认状态为<strong>可用</strong>。</p>
+
+      <dl class="guide-faq">
+        <dt>节点离线或未通过公网验证</dt>
+        <dd>检查安全组和防火墙是否放行用户TCP端口，并确认<code>certs/fullchain.pem</code>的SAN匹配已登记的域名或公网IPv4。</dd>
+        <dt>连接主服务端被拒绝</dt>
+        <dd>核对节点的出站公网IPv4是否与登记的IPv4或域名的解析结果一致，并检查<code>data/node.json</code>。</dd>
+        <dt>节点一直显示测速中</dt>
+        <dd>检查节点的DNS解析、HTTPS出站连接和出站带宽限制。</dd>
+        <dt>Docker启动时报权限错误</dt>
+        <dd>检查<code>data</code>是否允许UID 1000读写，并确认该用户可读取挂载的证书链和私钥。</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

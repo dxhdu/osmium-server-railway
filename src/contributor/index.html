@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录-Osmium贡献平台</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/auth.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main class="auth-view">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand"><img src="/logo.png" alt="">Osmium贡献平台</div>
+      <h1 id="auth-title">登录</h1>
+      <p class="intro muted" id="intro">使用贡献者账户登录。</p>
+      <div class="auth-tabs" id="auth-tabs" aria-label="账户操作" hidden>
+        <button type="button" data-mode="login" aria-pressed="true">登录</button>
+        <button id="register-tab" type="button" data-mode="register" aria-pressed="false">注册</button>
+        <button id="reset-tab" type="button" data-mode="reset" aria-pressed="false">重置密码</button>
+      </div>
+      <form id="auth-form" class="form-stack" method="post">
+        <label>电子邮箱<input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+        <label><span id="password-label">密码</span><input name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required></label>
+        <div id="verification" class="form-stack" hidden>
+          <button id="send-code" type="button">发送邮箱验证码</button>
+          <label id="code-field">邮箱验证码<input name="code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" disabled></label>
+        </div>
+        <p id="auth-message" class="message" role="status"></p>
+        <button id="submit" class="primary" type="submit" disabled>登录</button>
+      </form>
+      <p class="muted" style="margin-top:12px;font-size:13px;"><a href="/deploy">查看中继节点中文部署指南</a></p>
+    </section>
+  </main>
+</body>
+</html>

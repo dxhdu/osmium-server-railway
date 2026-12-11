@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 - Osmium版本发布</title>
+  <link rel="icon" href="/release/logo.png">
+  <link rel="stylesheet" href="/release/base.css">
+  <link rel="stylesheet" href="/release/auth.css">
+  <script type="module" src="/release/login.js"></script>
+</head>
+<body>
+  <main class="auth-view">
+    <section class="auth-card" aria-labelledby="title">
+      <div class="brand"><img src="/release/logo.png" alt="">Osmium版本发布</div>
+      <h1 id="title">登录</h1>
+      <div class="auth-tabs" id="methods" aria-label="登录方式" hidden>
+        <button type="button" id="email-mode" aria-pressed="true">邮箱验证码</button>
+        <button type="button" id="password-mode" aria-pressed="false">账户密码</button>
+      </div>
+      <div id="auth-panel"></div>
+      <p class="message" id="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

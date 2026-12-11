@@ -1,0 +1,37 @@
+
+#admin-workspace .content { max-width: 960px; margin-inline: 0 auto; }
+#admin-workspace .panel { max-width: 650px; }
+#admin-workspace .form-stack label { max-width: 540px; }
+#generated { font-family: ui-monospace, Consolas, monospace; }
+#bandwidth .section-heading h2 { margin-bottom: 0; }
+.form-field { display: grid; gap: 6px; max-width: 540px; font-weight: 600; }
+.node-combo { position: relative; min-width: 0; font-weight: 400; }
+.combo-trigger {
+  display: flex; width: 100%; justify-content: space-between; min-height: 36px;
+  border-radius: 4px; border-bottom-color: var(--muted); padding-inline: 12px 10px;
+}
+.combo-trigger[aria-expanded="true"], .combo-trigger:focus-visible {
+  border-bottom-color: var(--accent); box-shadow: inset 0 -1.5px var(--accent);
+}
+.combo-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.combo-chevron { color: var(--muted); flex-shrink: 0; transition: transform 160ms; }
+.combo-trigger[aria-expanded="true"] .combo-chevron { transform: rotate(180deg); }
+.combo-popup {
+  position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 2; max-height: 240px; overflow: auto;
+  padding: 4px; border: 1px solid var(--border); border-radius: 7px; background: var(--card);
+  box-shadow: 0 8px 24px #0004;
+}
+.combo-option {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-inline: 8px;
+}
+.combo-option[aria-selected="true"] { background: var(--selection); }
+.combo-option:focus-visible { outline-offset: -2px; }
+.config-toggle { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.config-toggle input { min-height: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+#announcement-form textarea { width: 100%; resize: vertical; font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+.announcement-list { display: grid; gap: 10px; margin-top: 8px; }
+.announcement-item { padding: 12px; border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 6px; }
+.announcement-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.announcement-badge { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--selection); color: var(--fg); }
+.announcement-body { white-space: pre-wrap; word-break: break-word; margin: 0; font-size: 13px; }

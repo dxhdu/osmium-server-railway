@@ -1,0 +1,84 @@
+<div id="admin-workspace">
+  <header class="titlebar">
+    <div class="brand"><img src="/logo.png" alt="">Osmium 管理平台</div>
+    <button id="logout" type="button">退出登录</button>
+  </header>
+  <div class="shell">
+    <nav class="sidebar" aria-label="管理工作台">
+      <a id="accounts-link" href="#accounts" aria-current="location" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="6.5" r="3"/><path d="M4 17v-1a6 6 0 0 1 12 0v1z"/></svg>贡献者账户</a>
+      <a id="bandwidth-link" href="#bandwidth" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 15a7 7 0 1 1 14 0H3zm7-2 3-4m-8 3h1m3-4v1m4 3h2"/></svg>节点带宽</a>
+      <a id="config-link" href="#config" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12M7 3v4m6 1v4m-6 1v4"/></svg>主服务设置</a>
+      <a id="announcements-link" href="#announcements" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 11V7l10-3v10L4 11zm2 1 1 4h2l-1-3"/></svg>公告推送</a>
+      <a id="token-link" href="#access"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="8" r="4"/><path d="M11 8h6v3m-3-3v3"/></svg>管理员令牌</a>
+    </nav>
+    <main class="workspace">
+      <div class="content">
+        <header class="page-heading"><h1 id="workspace-title">管理员令牌</h1></header>
+        <p id="admin-status" class="notice" role="status" hidden></p>
+        <section class="panel" id="accounts" aria-labelledby="accounts-title" hidden>
+          <h2 id="accounts-title">创建贡献者账户</h2>
+          <form id="create-form" class="form-stack" method="post">
+            <label>电子邮箱<input name="email" type="email" maxlength="254" autocomplete="off" required></label>
+            <label>初始密码<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+            <div class="actions"><button class="primary" type="submit">创建账户</button></div>
+          </form>
+        </section>
+        <section class="panel form-stack" id="bandwidth" aria-labelledby="bandwidth-title" hidden>
+          <div class="section-heading">
+            <h2 id="bandwidth-title">设置节点上限</h2>
+            <button type="button" id="bandwidth-refresh">刷新</button>
+          </div>
+          <p id="queue-count" class="muted"></p>
+          <p id="bandwidth-empty" class="muted" hidden>暂无节点。</p>
+          <form id="bandwidth-form" class="form-stack" method="post" hidden>
+            <div class="form-field">
+              <span id="node-picker-label">中继节点</span>
+              <div class="node-combo" id="node-combo">
+                <select name="id" hidden aria-hidden="true"></select>
+                <button class="combo-trigger" type="button" id="node-trigger" aria-labelledby="node-picker-label node-value"
+                  aria-haspopup="listbox" aria-controls="node-options" aria-expanded="false">
+                  <span id="node-value" class="combo-value"></span>
+                  <svg class="combo-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="combo-popup" id="node-options" role="listbox" aria-labelledby="node-picker-label" hidden></div>
+              </div>
+            </div>
+            <p id="bandwidth-usage" class="muted"></p>
+            <label>最高上行带宽（Mbit/s）<input name="uploadLimitMbps" type="number" min="1" max="100000" step="1" required></label>
+            <label>最高下行带宽（Mbit/s）<input name="downloadLimitMbps" type="number" min="1" max="100000" step="1" required></label>
+            <div class="actions"><button type="submit" class="primary">保存带宽上限</button></div>
+          </form>
+        </section>
+        <section class="panel" id="config" aria-label="主服务设置" hidden>
+          <form class="form-stack" id="config-form" method="post" hidden>
+            <div id="config-fields" class="form-stack"></div>
+            <label>配置验证密钥<input id="config-key" type="password" maxlength="64" spellcheck="false" autocomplete="off" required></label>
+            <div class="actions"><button class="primary" type="submit">保存并应用</button></div>
+          </form>
+        </section>
+        <section class="panel form-stack" id="announcements" aria-labelledby="announcements-title" hidden>
+          <div class="section-heading">
+            <h2 id="announcements-title">发布弹窗公告</h2>
+            <button type="button" id="announcements-refresh">刷新</button>
+          </div>
+          <form class="form-stack" id="announcement-form" method="post">
+            <label>公告标题<input name="title" type="text" maxlength="120" required></label>
+            <label>公告内容<textarea name="content" rows="5" maxlength="8000" required></textarea></label>
+            <label class="config-toggle">重要公告（强制阅读倒计时）<input name="important" id="announcement-important" type="checkbox"></label>
+            <label id="announcement-delay-wrap" hidden>关闭按钮等待秒数（1~60 秒）<input name="closeDelaySec" type="number" min="1" max="60" value="5"></label>
+            <div class="actions"><button class="primary" type="submit">发布并立即推送</button></div>
+          </form>
+          <div class="announcement-list" id="announcement-list"></div>
+        </section>
+        <section class="panel form-stack" id="access" aria-label="管理员令牌">
+          <p class="muted" id="rotation-required" hidden>请先生成新的管理员令牌。</p>
+          <div class="actions"><button class="primary" id="rotate" type="button">轮换令牌</button></div>
+          <div class="form-stack" id="new-token" hidden>
+            <label>新令牌<input id="generated" readonly spellcheck="false" autocomplete="off"></label>
+            <div class="actions"><button id="copy" type="button">复制令牌</button><button id="dismiss" type="button">关闭</button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>

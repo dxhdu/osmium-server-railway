@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · Osmium 管理平台</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/auth.css">
+  <script src="/login.js" type="module"></script>
+</head>
+<body>
+  <main class="auth-view" id="login-view">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand"><img src="/logo.png" alt="">Osmium 管理平台</div>
+      <h1 id="auth-title">管理员登录</h1>
+      <p class="intro muted">输入管理员令牌以继续。</p>
+      <form id="login-form" class="form-stack" method="post" autocomplete="off">
+        <label>管理员令牌<input id="token" type="password" maxlength="64" autocomplete="off" spellcheck="false" required></label>
+        <p id="login-status" class="message" role="status"></p>
+        <button id="login-submit" class="primary" type="submit" disabled>登录</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

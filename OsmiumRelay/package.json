@@ -1,0 +1,14 @@
+{
+  "name": "osmium-community-relay",
+  "version": "0.2.3",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "files": ["src/node.mjs", "src/relay-updater.mjs", "src/relay-release.mjs", "install-service.sh",
+    "Install-Service.ps1", "Dockerfile", ".dockerignore", "relay.env.example"],
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/node.mjs",
+    "test": "node --test src/node.test.mjs"
+  },
+  "dependencies": { "ws": "^8.0.0" }
+}

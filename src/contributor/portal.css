@@ -1,0 +1,66 @@
+.metrics, .breakdown, .node-list { display: grid; gap: 12px; }
+.metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.metrics > div, .node {
+  min-width: 0; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 7px; background: var(--card);
+}
+.metrics dt { color: var(--muted); }
+.metrics dd { font-size: clamp(18px, 3vw, 25px); font-weight: 600; word-break: break-word; font-variant-numeric: tabular-nums; }
+.metrics .metric-detail { margin-top: 3px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.breakdown, .node-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.node { display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.node h3 { font-size: 16px; }
+.node button { justify-self: end; }
+.node .good { color: var(--success); }
+.node ul { padding-left: 18px; margin: 5px 0; }
+.scroll { max-width: 100%; overflow: auto; }
+table { width: 100%; text-align: left; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.global-node-name { display: inline-block; max-inline-size: 18rem; overflow-wrap: anywhere; white-space: normal; }
+th, td { padding: 8px 10px; white-space: nowrap; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--card-subtle); font-weight: 600; }
+thead th:first-child { border-radius: 5px 0 0; }
+thead th:last-child { border-radius: 0 5px 0 0; }
+tbody tr:last-child td { border-bottom: 0; }
+.mark {
+  display: inline-block; border-radius: 4px; padding: 2px 7px;
+  color: var(--muted); background: var(--pressed); font-weight: 600;
+}
+.mark.online { color: var(--success); background: var(--success-bg); }
+.observation-select { display: flex; align-items: center; flex-wrap: wrap; }
+.observation-select select {
+  min-height: 34px; min-width: min(180px, 100%); max-width: 100%; padding: 5px 10px;
+  font: inherit; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 5px;
+}
+.observation-chart { display: block; width: 100%; height: 160px; color: var(--muted); accent-color: var(--accent); }
+.chart-legend { display: flex; gap: 14px; color: var(--muted); font-size: 13px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.chart-legend span::before { content: ""; width: 13px; border-top: 2px solid; }
+.chart-ingress::before { color: light-dark(#0067c0, #60cdff); }
+.chart-legend .chart-egress::before { color: light-dark(#934b08, #ffc682); border-top-style: dashed; }
+.ports { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-stack .check-row { display: flex; align-items: center; gap: 8px; }
+.check-row input { width: auto; min-height: auto; accent-color: var(--accent); }
+.pause-switch[aria-checked="true"] { background: var(--selection); border-color: var(--accent); }
+.code-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+.code-row button { white-space: nowrap; }
+.map-controls { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+#map-canvas {
+  display: block; width: 100%; height: clamp(270px, 46vw, 440px); margin-top: 12px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--card-subtle);
+  cursor: grab; touch-action: none; --map-land: light-dark(#e5edf5, #3b4a57);
+  --map-border: light-dark(#a1b5c7, #657887);
+}
+#map-canvas:active { cursor: grabbing; }
+.map-help { font-size: 12px; margin-top: 8px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 10px 0 0; list-style: none; color: var(--muted); font-size: 12px; }
+.map-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.map-legend li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #007dd4; }
+.map-legend .map-group::before { width: 13px; border-radius: 3px; background: #137865; }
+.map-legend .map-unavailable::before { background: #586777; }
+.map-nodes { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; list-style: none; }
+.map-nodes button { min-height: 28px; }
+#remove-name { margin-bottom: 15px; overflow-wrap: anywhere; }
+@media (max-width: 780px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .breakdown, .node-list { grid-template-columns: 1fr; }
+}
